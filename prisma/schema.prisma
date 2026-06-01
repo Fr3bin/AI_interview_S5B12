@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CANDIDATE
+  INTERVIEWER
+  ADMIN
+}
+
+enum InterviewStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  password      String
+  role          Role      @default(CANDIDATE)
+  avatar        String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  interviews    Interview[]
+  messages      Message[]
+  codeSubmissions CodeSubmission[]
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Interview {
+  id          String          @id @default(cuid())
+  title       String
+  description String?
+  status      InterviewStatus @default(SCHEDULED)
+  difficulty  Difficulty      @default(MEDIUM)
+  language    String          @default("javascript")
+  duration    Int             @default(45) // minutes
+  score       Int?
+  feedback    String?
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  messages    Message[]
+  codeSubmissions CodeSubmission[]
+  challenges  CodingChallenge[]
+
+  @@map("interviews")
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  content     String
+  role        String   // "user" | "assistant" | "system"
+  createdAt   DateTime @default(now())
+
+  interviewId String
+  interview   Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+
+  @@map("messages")
+}
+
+model CodeSubmission {
+  id          String   @id @default(cuid())
+  code        String
+  language    String
+  output      String?
+  isCorrect   Boolean?
+  executionTime Int?   // milliseconds
+  createdAt   DateTime @default(now())
+
+  interviewId String
+  interview   Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+
+  challengeId String?
+  challenge   CodingChallenge? @relation(fields: [challengeId], references: [id])
+
+  @@map("code_submissions")
+}
+
+model CodingChallenge {
+  id          String     @id @default(cuid())
+  title       String
+  description String
+  difficulty  Difficulty @default(MEDIUM)
+  starterCode String?
+  solution    String?
+  testCases   String?    // JSON string
+  language    String     @default("javascript")
+  createdAt   DateTime   @default(now())
+
+  interviewId String
+  interview   Interview  @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  submissions CodeSubmission[]
+
+  @@map("coding_challenges")
+}
