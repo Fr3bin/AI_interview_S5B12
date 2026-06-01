@@ -75,11 +75,11 @@ export function InterviewList({ interviews }: InterviewListProps) {
             <Link
               key={interview.id}
               href={`/interview/${interview.id}`}
-              className="flex items-center justify-between p-4 rounded-lg border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all group"
+              className="flex items-center justify-between p-4 rounded-xl border border-sur-border hover:border-sur-copper/50 hover:bg-sur-copper/5 transition-all group"
             >
               <div className="flex items-center gap-4">
-                <div className="p-2 bg-gray-100 rounded-lg group-hover:bg-blue-100 transition-colors">
-                  <Play className="h-5 w-5 text-gray-600 group-hover:text-blue-600" />
+                <div className="p-2 bg-sur-cream rounded-xl group-hover:bg-sur-copper/15 transition-colors">
+                  <Play className="h-5 w-5 text-sur-muted group-hover:text-sur-copper" />
                 </div>
                 <div>
                   <h4 className="font-medium text-gray-900">

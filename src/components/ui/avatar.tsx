@@ -23,7 +23,7 @@ export function Avatar({ name, size = "md", className }: AvatarProps) {
   return (
     <div
       className={cn(
-        "rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-medium",
+        "rounded-xl bg-gradient-to-br from-sur-copper to-sur-copper-dark flex items-center justify-center text-white font-semibold shadow-sm",
         sizeClasses[size],
         className
       )}

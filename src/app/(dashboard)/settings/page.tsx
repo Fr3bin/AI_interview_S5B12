@@ -59,8 +59,8 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
-        <p className="text-gray-500 mt-1">Manage your account preferences</p>
+        <h1 className="font-display text-2xl font-bold text-sur-ink">Settings</h1>
+        <p className="text-sur-muted mt-1">Tune your AI Sur studio</p>
       </div>
 
       <Card>

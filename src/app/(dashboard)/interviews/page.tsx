@@ -80,7 +80,7 @@ export default function InterviewsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-sur-copper" />
       </div>
     );
   }
@@ -89,15 +89,15 @@ export default function InterviewsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Interviews</h1>
-          <p className="text-gray-500 mt-1">
-            Start a new interview or continue an existing one
+          <h1 className="font-display text-2xl font-bold text-sur-ink">Sessions</h1>
+          <p className="text-sur-muted mt-1">
+            Launch a new studio session or revisit past work
           </p>
         </div>
       </div>
 
       {/* New Interview Card */}
-      <Card className="border-2 border-dashed border-blue-200 bg-blue-50/50">
+      <Card className="border-2 border-dashed border-sur-copper/40 bg-sur-copper/5">
         <CardContent className="p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">
             Start New Interview

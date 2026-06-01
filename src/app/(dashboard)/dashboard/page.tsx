@@ -60,7 +60,7 @@ export default function DashboardPage() {
   if (status === "loading" || loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-sur-copper" />
       </div>
     );
   }
@@ -69,9 +69,9 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-          <p className="text-gray-500 mt-1">
-            Overview of your interview performance
+          <h1 className="font-display text-2xl font-bold text-sur-ink">Studio Overview</h1>
+          <p className="text-sur-muted mt-1">
+            Your performance at a glance
           </p>
         </div>
         <Link href="/interviews">

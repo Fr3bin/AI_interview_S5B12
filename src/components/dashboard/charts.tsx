@@ -16,7 +16,7 @@ import {
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4"];
+const COLORS = ["#c67b52", "#3ecfb4", "#9a5a38", "#2a9d88", "#e4a67a", "#6b7280"];
 
 interface ScoreChartProps {
   data: { date: string; score: number }[];
@@ -48,9 +48,9 @@ export function ScoreChart({ data }: ScoreChartProps) {
               <Line
                 type="monotone"
                 dataKey="score"
-                stroke="#3b82f6"
+                stroke="#c67b52"
                 strokeWidth={2}
-                dot={{ fill: "#3b82f6", strokeWidth: 2, r: 4 }}
+                dot={{ fill: "#c67b52", strokeWidth: 2, r: 4 }}
                 activeDot={{ r: 6 }}
               />
             </LineChart>
@@ -114,9 +114,9 @@ interface DifficultyChartProps {
 
 export function DifficultyChart({ data }: DifficultyChartProps) {
   const colorMap: Record<string, string> = {
-    EASY: "#10b981",
-    MEDIUM: "#f59e0b",
-    HARD: "#ef4444",
+    EASY: "#3ecfb4",
+    MEDIUM: "#c67b52",
+    HARD: "#9a5a38",
   };
 
   return (

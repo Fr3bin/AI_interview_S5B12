@@ -110,15 +110,17 @@ export function ChatPanel({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl border border-gray-200">
-      {/* Chat header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-200">
-        <div className="p-2 bg-blue-100 rounded-lg">
-          <Bot className="h-5 w-5 text-blue-600" />
+    <div className="flex flex-col h-full bg-sur-paper rounded-2xl border border-sur-border sur-card-elevated overflow-hidden">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-sur-border bg-sur-cream/50">
+        <div className="p-2 bg-sur-copper/15 rounded-xl">
+          <Bot className="h-5 w-5 text-sur-copper" />
         </div>
         <div>
-          <h3 className="font-semibold text-gray-900">AI Interviewer</h3>
-          <p className="text-xs text-green-600">Online</p>
+          <h3 className="font-display font-semibold text-sur-ink">AI Sur Guide</h3>
+          <p className="text-xs text-sur-mint-dim font-medium flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-sur-mint animate-pulse" />
+            Live
+          </p>
         </div>
       </div>
 
@@ -131,7 +133,7 @@ export function ChatPanel({
           >
             {msg.role === "assistant" && (
               <div className="flex-shrink-0">
-                <div className="h-8 w-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                <div className="h-8 w-8 bg-gradient-to-br from-sur-copper to-sur-copper-dark rounded-xl flex items-center justify-center">
                   <Bot className="h-4 w-4 text-white" />
                 </div>
               </div>
@@ -140,12 +142,12 @@ export function ChatPanel({
             <div
               className={`max-w-[80%] rounded-2xl px-4 py-2.5 ${
                 msg.role === "user"
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-100 text-gray-900"
+                  ? "bg-sur-ink text-white"
+                  : "bg-sur-cream border border-sur-border text-sur-ink"
               }`}
             >
               {msg.role === "assistant" ? (
-                <div className="prose prose-sm max-w-none prose-p:my-1 prose-pre:bg-gray-800 prose-pre:text-gray-100 prose-code:text-blue-600 prose-code:bg-blue-50 prose-code:px-1 prose-code:rounded">
+                <div className="prose prose-sm max-w-none prose-p:my-1 prose-pre:bg-sur-slate prose-pre:text-sur-cream prose-code:text-sur-copper prose-code:bg-sur-copper/10 prose-code:px-1 prose-code:rounded">
                   <ReactMarkdown>{msg.content}</ReactMarkdown>
                 </div>
               ) : (
@@ -164,11 +166,11 @@ export function ChatPanel({
         {/* Streaming message */}
         {isLoading && streamingContent && (
           <div className="flex gap-3">
-            <div className="h-8 w-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="h-8 w-8 bg-gradient-to-br from-sur-copper to-sur-copper-dark rounded-xl flex items-center justify-center flex-shrink-0">
               <Bot className="h-4 w-4 text-white" />
             </div>
-            <div className="max-w-[80%] rounded-2xl px-4 py-2.5 bg-gray-100 text-gray-900">
-              <div className="prose prose-sm max-w-none prose-p:my-1 prose-pre:bg-gray-800 prose-pre:text-gray-100 prose-code:text-blue-600 prose-code:bg-blue-50 prose-code:px-1 prose-code:rounded">
+            <div className="max-w-[80%] rounded-2xl px-4 py-2.5 bg-sur-cream border border-sur-border text-sur-ink">
+              <div className="prose prose-sm max-w-none prose-p:my-1 prose-pre:bg-sur-slate prose-pre:text-sur-cream prose-code:text-sur-copper prose-code:bg-sur-copper/10 prose-code:px-1 prose-code:rounded">
                 <ReactMarkdown>{streamingContent}</ReactMarkdown>
               </div>
             </div>
@@ -178,11 +180,11 @@ export function ChatPanel({
         {/* Loading indicator */}
         {isLoading && !streamingContent && (
           <div className="flex gap-3">
-            <div className="h-8 w-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+            <div className="h-8 w-8 bg-gradient-to-br from-sur-copper to-sur-copper-dark rounded-xl flex items-center justify-center">
               <Bot className="h-4 w-4 text-white" />
             </div>
-            <div className="bg-gray-100 rounded-2xl px-4 py-3">
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+            <div className="bg-sur-cream rounded-2xl px-4 py-3 border border-sur-border">
+              <div className="flex items-center gap-2 text-sm text-sur-muted">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Thinking...
               </div>
@@ -194,15 +196,15 @@ export function ChatPanel({
       </div>
 
       {/* Input */}
-      <div className="p-4 border-t border-gray-200">
+      <div className="p-4 border-t border-sur-border bg-sur-cream/30">
         <div className="flex items-end gap-2">
           <textarea
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type your answer..."
-            className="flex-1 resize-none rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent max-h-32"
+            placeholder="Share your approach..."
+            className="flex-1 resize-none rounded-xl border border-sur-border bg-sur-paper px-4 py-3 text-sm text-sur-ink focus:outline-none focus:ring-2 focus:ring-sur-copper/40 focus:border-sur-copper max-h-32"
             rows={1}
           />
           <Button

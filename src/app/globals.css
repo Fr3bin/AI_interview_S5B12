@@ -1,14 +1,73 @@
 @import "tailwindcss";
 
+@theme {
+  --color-sur-ink: #0a0e14;
+  --color-sur-slate: #141a24;
+  --color-sur-slate-light: #1e2736;
+  --color-sur-copper: #c67b52;
+  --color-sur-copper-light: #e4a67a;
+  --color-sur-copper-dark: #9a5a38;
+  --color-sur-mint: #3ecfb4;
+  --color-sur-mint-dim: #2a9d88;
+  --color-sur-cream: #f6f2eb;
+  --color-sur-paper: #fffcf7;
+  --color-sur-muted: #6b7280;
+  --color-sur-border: #e8e2d9;
+
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+}
+
 :root {
-  --font-inter: "Inter", sans-serif;
+  --sur-glow: rgba(198, 123, 82, 0.35);
+  --sur-grid: rgba(255, 255, 255, 0.03);
 }
 
 body {
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-body);
+  color: var(--color-sur-ink);
+  background-color: var(--color-sur-cream);
 }
 
-/* Custom scrollbar */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Ambient backgrounds */
+.sur-mesh-dark {
+  background-color: var(--color-sur-ink);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 90% 10%, var(--sur-glow), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(62, 207, 180, 0.12), transparent 45%),
+    linear-gradient(180deg, var(--color-sur-slate) 0%, var(--color-sur-ink) 100%);
+}
+
+.sur-grid-overlay {
+  background-image:
+    linear-gradient(var(--sur-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sur-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.sur-card-glass {
+  background: rgba(255, 252, 247, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sur-card-elevated {
+  background: var(--color-sur-paper);
+  border: 1px solid var(--color-sur-border);
+  box-shadow:
+    0 1px 2px rgba(10, 14, 20, 0.04),
+    0 8px 24px rgba(10, 14, 20, 0.06);
+}
+
+.sur-active-nav {
+  background: linear-gradient(90deg, rgba(198, 123, 82, 0.15) 0%, transparent 100%);
+  border-left: 3px solid var(--color-sur-copper);
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -19,30 +78,34 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c4bdb3;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a89f94;
 }
 
-/* Prose overrides for chat */
 .prose pre {
   margin: 0.5rem 0;
   border-radius: 0.5rem;
+  background: var(--color-sur-slate) !important;
 }
 
 .prose code {
   font-size: 0.85em;
 }
 
-/* Monaco editor loading */
+.prose-invert.prose code {
+  color: var(--color-sur-mint);
+  background: rgba(62, 207, 180, 0.12);
+}
+
 .monaco-editor-loading {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
-  background: #1e1e1e;
-  color: #858585;
+  background: var(--color-sur-slate);
+  color: #8b9cb3;
 }

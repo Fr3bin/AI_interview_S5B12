@@ -3,15 +3,15 @@ import { HTMLAttributes } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors",
+  "inline-flex items-center rounded-lg px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide",
   {
     variants: {
       variant: {
-        default: "bg-blue-100 text-blue-800",
-        success: "bg-green-100 text-green-800",
-        warning: "bg-yellow-100 text-yellow-800",
+        default: "bg-sur-copper/15 text-sur-copper-dark",
+        success: "bg-sur-mint/15 text-sur-mint-dim",
+        warning: "bg-amber-100 text-amber-800",
         danger: "bg-red-100 text-red-800",
-        secondary: "bg-gray-100 text-gray-800",
+        secondary: "bg-sur-cream text-sur-muted border border-sur-border",
       },
     },
     defaultVariants: {

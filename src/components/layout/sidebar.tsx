@@ -3,20 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/brand/logo";
 import {
   LayoutDashboard,
   MessageSquare,
   BarChart3,
   Settings,
   LogOut,
-  Code2,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Interviews", href: "/interviews", icon: MessageSquare },
-  { name: "Analytics", href: "/analytics", icon: BarChart3 },
+  { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Sessions", href: "/interviews", icon: MessageSquare },
+  { name: "Insights", href: "/analytics", icon: BarChart3 },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
 
@@ -24,15 +24,12 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-50 w-64 bg-gray-900 text-white flex flex-col">
-      <div className="flex items-center gap-2 px-6 py-5 border-b border-gray-800">
-        <div className="p-2 bg-blue-600 rounded-lg">
-          <Code2 className="h-5 w-5" />
-        </div>
-        <span className="text-xl font-bold">InterviewAI</span>
+    <aside className="fixed inset-y-0 left-0 z-50 w-64 bg-sur-ink text-white flex flex-col border-r border-white/5">
+      <div className="px-5 py-6 border-b border-white/5">
+        <Logo variant="light" size="sm" showTagline />
       </div>
 
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-3 py-5 space-y-1">
         {navigation.map((item) => {
           const isActive = pathname.startsWith(item.href);
           return (
@@ -40,26 +37,28 @@ export function Sidebar() {
               key={item.name}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all",
                 isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                  ? "sur-active-nav text-white"
+                  : "text-white/55 hover:text-white hover:bg-white/5"
               )}
             >
-              <item.icon className="h-5 w-5" />
+              <item.icon
+                className={cn("h-5 w-5", isActive && "text-sur-copper-light")}
+              />
               {item.name}
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-3 border-t border-gray-800">
+      <div className="p-3 border-t border-white/5">
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-colors w-full"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white/55 hover:text-white hover:bg-white/5 transition-colors w-full"
         >
           <LogOut className="h-5 w-5" />
-          Sign Out
+          Sign out
         </button>
       </div>
     </aside>

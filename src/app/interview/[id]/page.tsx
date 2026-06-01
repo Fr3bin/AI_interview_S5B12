@@ -104,19 +104,18 @@ function InterviewRoomContent() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gray-50">
+      <div className="flex items-center justify-center h-screen bg-sur-ink">
         <div className="text-center">
-          <Loader2 className="h-10 w-10 animate-spin text-blue-600 mx-auto mb-4" />
-          <p className="text-gray-600">Loading interview room...</p>
+          <Loader2 className="h-10 w-10 animate-spin text-sur-copper-light mx-auto mb-4" />
+          <p className="text-white/70 font-medium">Opening studio session...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50">
-      {/* Top bar */}
-      <div className="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-4">
+    <div className="h-screen flex flex-col bg-sur-cream">
+      <div className="h-14 bg-sur-ink border-b border-white/5 flex items-center justify-between px-4 text-white">
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"
@@ -126,15 +125,17 @@ function InterviewRoomContent() {
             <ArrowLeft className="h-4 w-4 mr-1" />
             Back
           </Button>
-          <div className="h-6 w-px bg-gray-200" />
-          <h1 className="font-semibold text-gray-900">Interview Room</h1>
-          <Badge variant="warning">LIVE</Badge>
+          <div className="h-6 w-px bg-white/10" />
+          <h1 className="font-display font-semibold">Studio Session</h1>
+          <Badge variant="success" className="!bg-sur-mint/20 !text-sur-mint border-0">
+            LIVE
+          </Badge>
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
-            <Clock className="h-4 w-4" />
-            <span className="font-mono">{formatTime(elapsedTime)}</span>
+          <div className="flex items-center gap-2 text-sm text-white/70">
+            <Clock className="h-4 w-4 text-sur-copper-light" />
+            <span className="font-mono text-sur-copper-light">{formatTime(elapsedTime)}</span>
           </div>
           <Button
             variant="destructive"

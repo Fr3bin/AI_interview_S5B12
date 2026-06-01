@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Syne, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 
-const inter = Inter({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-syne",
+  weight: ["500", "600", "700", "800"],
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "InterviewAI - AI-Powered Technical Interview Platform",
+  title: "AI Sur — Technical Interview Studio",
   description:
-    "Practice technical interviews with an AI interviewer. Get real-time feedback, coding challenges, and performance analytics.",
+    "AI Sur elevates your interview prep with adaptive AI sessions, live coding, and performance intelligence.",
 };
 
 export default function RootLayout({
@@ -20,10 +27,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">
+    <html
+      lang="en"
+      className={`${syne.variable} ${dmSans.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
         {children}
-        <Toaster position="top-right" />
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: "#141a24",
+              color: "#f6f2eb",
+              border: "1px solid rgba(198, 123, 82, 0.3)",
+            },
+          }}
+        />
       </body>
     </html>
   );

@@ -111,14 +111,13 @@ export function CodeEditor({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl border border-gray-200 overflow-hidden">
-      {/* Editor toolbar */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-gray-200 bg-gray-50">
+    <div className="flex flex-col h-full bg-sur-paper rounded-2xl border border-sur-border sur-card-elevated overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-sur-border bg-sur-slate">
         <div className="flex items-center gap-3">
           <select
             value={language}
             onChange={(e) => handleLanguageChange(e.target.value)}
-            className="text-sm border border-gray-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="text-sm border border-sur-border rounded-lg px-3 py-1.5 bg-sur-ink text-sur-cream focus:outline-none focus:ring-2 focus:ring-sur-copper"
           >
             {LANGUAGE_OPTIONS.map((lang) => (
               <option key={lang.value} value={lang.value}>
@@ -172,10 +171,10 @@ export function CodeEditor({
       </div>
 
       {/* Output panel */}
-      <div className="border-t border-gray-200">
-        <div className="flex items-center justify-between px-4 py-2 bg-gray-50 border-b border-gray-100">
+      <div className="border-t border-sur-border">
+        <div className="flex items-center justify-between px-4 py-2 bg-sur-slate border-b border-white/5">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-gray-700">Output</span>
+            <span className="text-sm font-medium text-sur-cream/80">Output</span>
             {executionSuccess !== null && (
               <>
                 {executionSuccess ? (
@@ -187,12 +186,12 @@ export function CodeEditor({
             )}
           </div>
           {executionTime !== null && (
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-sur-mint">
               Execution time: {executionTime}ms
             </span>
           )}
         </div>
-        <pre className="p-4 text-sm font-mono bg-gray-900 text-gray-100 h-32 overflow-auto">
+        <pre className="p-4 text-sm font-mono bg-sur-ink text-sur-mint h-32 overflow-auto">
           {output || "// Run your code to see output here"}
         </pre>
       </div>

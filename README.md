@@ -1,6 +1,6 @@
-# InterviewAI - AI-Powered Technical Interview Platform
+# AI Sur — Technical Interview Studio
 
-A production-grade web platform that simulates AI-powered technical interviews with real-time chat, live coding, code execution, and performance analytics.
+AI Sur is a production-grade interview studio with adaptive AI sessions, live coding, code execution, and performance intelligence.
 
 Built for **Incubation Center Assignment B12 S5 - Intensive Internship Week**.
 
